@@ -1,0 +1,13 @@
+{
+  "Id": "Nexus.Memory",
+  "Name": "记忆中枢",
+  "Description": "六层记忆穹顶：原声封存、低频萃取、本地织卷、矿脉事实、关系星图、回溯与自发浮现。省 token，不丢旧事，带完整可视化面板。",
+  "Version": "5.53.0",
+  "Dependencies": {
+    "Alife.Function.FunctionCaller": ""
+  },
+  "Environments": {
+    "nuget": {},
+    "pip": {}
+  }
+}
