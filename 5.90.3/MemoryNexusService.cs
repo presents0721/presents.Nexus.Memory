@@ -84,7 +84,7 @@ public class MemoryNexusService(
             ChatBot.ChatSend += OnChatSend;
             ChatBot.ChatHistoryAdd += OnChatHistoryAdd;
             ChatBot.ChatFinishedAsync += OnChatFinishedAsync;
-            ChatBot.ChatHistoryRewritten += OnChatHistoryRewritten;
+            ChatBot.ChatHistoryEdited += OnChatHistoryRewritten;
             MemoryLifeBridge.Register(Character?.Name ?? "default", this);
             logger.LogInformation("记忆中枢：模块已唤醒，目录 {Root}", StorageRoot);
         }
@@ -211,7 +211,7 @@ public class MemoryNexusService(
             ChatBot.ChatSend -= OnChatSend;
             ChatBot.ChatHistoryAdd -= OnChatHistoryAdd;
             ChatBot.ChatFinishedAsync -= OnChatFinishedAsync;
-            ChatBot.ChatHistoryRewritten -= OnChatHistoryRewritten;
+            ChatBot.ChatHistoryEdited -= OnChatHistoryRewritten;
             MemoryLifeBridge.Unregister(Character?.Name ?? "default", this);
 
             try { engineCts?.Cancel(); } catch { }
