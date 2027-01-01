@@ -838,20 +838,15 @@ public sealed partial class NexusEngine
 
     async Task<string?> CallModelAsync(ILanguageModel model, string prompt, string thinkingLabel = "记忆整理(轻量)")
     {
-        var total = new TokenUsage();
-        Exception? exception = null;
         var thread = new ChatHistoryAgentThread();
         thread.ChatHistory.AddUserMessage(prompt);
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(150));
         var thinking = config.ThinkingCompress ? null : model.GetThinkingRequester().Rent(thinkingLabel);
         try
         {
-            string response = await model.ChatStreamingAsync(thread,
-                tokenUsed: usage => total += usage,
-                exceptionThrow: e => exception = e,
-                cancellationToken: timeout.Token).ConfigureAwait(false);
-            if (exception != null) throw new Exception("摘要模型异常", exception);
-            return response;
+            var result = await model.ChatStreamingAsync(thread, null, null, timeout.Token).ConfigureAwait(false);
+            if (result.Exception != null) throw new Exception("摘要模型异常", result.Exception);
+            return result.AIMessage;
         }
         finally
         {
